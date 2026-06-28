@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oráculo da Alma</title>
+    <style>
+        body { 
+            font-family: 'Georgia', serif; 
+            background-color: #f4f1ea; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            color: #2c3e50;
+        }
+        .container { 
+            background: #ffffff; 
+            padding: 3rem; 
+            border-radius: 15px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+            text-align: center; 
+            max-width: 600px; 
+            border: 2px solid #d4af37; 
+        }
+        h1 { color: #8e6e3c; font-weight: 400; letter-spacing: 2px; }
+        #frase { font-size: 1.6rem; margin: 2rem 0; line-height: 1.6; font-style: italic; min-height: 120px; color: #4a4a4a; }
+        #autor { font-size: 1rem; color: #b8860b; font-weight: bold; text-transform: uppercase; margin-bottom: 2rem; }
+        button { 
+            background: #5d4037; 
+            color: #fff; 
+            border: none; 
+            padding: 15px 30px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover { background: #3e2723; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Oráculo da Sabedoria</h1>
+    <div id="frase">"Meu cabelo é minha coroa, e nela carrego a história de quem veio antes de mim."</div>
+    <div id="autor">— Kiusam de Oliveira</div>
+    <br>
+    <button onclick="gerarFrase()">Gerar Sabedoria</button>
+</div>
+
+<script>
+    const oraculo = [
+        // Inspirações em Kiusam de Oliveira
+        {f: "Meu cabelo é minha coroa, e nela carrego a história de quem veio antes de mim.", a: "Kiusam de Oliveira"},
+        {f: "Ter um Black Power é ter a coragem de ocupar o seu espaço com orgulho e sabedoria.", a: "Kiusam de Oliveira"},
+        {f: "A sua existência é um universo de possibilidades. Honre isso sendo sempre verdadeira consigo mesma.", a: "Sabedoria Viva"},
+        
+        // Ética, Justiça e Verdade
+        {f: "A verdade é o caminho mais curto entre a nossa alma e o mundo.", a: "Sabedoria Universal"},
+        {f: "Ser justa é entender que cada pessoa tem um brilho único que merece ser respeitado.", a: "Ética das Virtudes"},
+        {f: "O belo não está apenas no que vemos, mas na bondade das nossas atitudes diárias.", a: "Filosofia do Bem"},
+        {f: "Não há nada mais poderoso do que uma menina que conhece a sua história e respeita a dos outros.", a: "Sabedoria de Ancestralidade"},
+        {f: "Seja a guardiã do que é justo; a sua voz tem a força da sua história.", a: "Justiça Moral"},
+        
+        // Bíblia e Literatura
+        {f: "O Senhor é o meu pastor; nada me faltará.", a: "Salmos 23:1, Bíblia"},
+        {f: "O que é essencial é invisível aos olhos.", a: "O Pequeno Príncipe, Antoine de Saint-Exupéry"},
+        {f: "Não deixes que ninguém menospreze a tua juventude.", a: "1 Timóteo 4:12, Bíblia"},
+        {f: "A coragem é a primeira das qualidades humanas porque garante todas as outras.", a: "Aristóteles"},
+        {f: "Tudo o que é puro, tudo o que é amável, se alguma virtude há, nisto pensai.", a: "Filipenses 4:8, Bíblia"}
+    ];
+
+    function gerarFrase() {
+        const indice = Math.floor(Math.random() * oraculo.length);
+        document.getElementById('frase').innerText = `"${oraculo[indice].f}"`;
+        document.getElementById('autor').innerText = `— ${oraculo[indice].a}`;
+    }
+</script>
+
+</body>
+</html>
